@@ -1,195 +1,144 @@
 import streamlit as st
-import numpy as np
 
-# -----------------------------
-# PAGE CONFIG
-# -----------------------------
+# ---------------- Page Configuration ----------------
 st.set_page_config(
-    page_title="When AI Goes Wrong in Finance",
-    page_icon="⚠️",
-    layout="wide"
+    page_title="AI Summarisation of Annual Reports",
+    page_icon="📊",
+    layout="centered"
 )
 
-# -----------------------------
-# TITLE
-# -----------------------------
-st.title("⚠️ When AI Goes Wrong: Financial Losses Due to Wrong Predictions")
-st.subheader("An Interactive FinTech Demonstration using Simple AI Logic")
+# ---------------- Title ----------------
+st.title("📊 How Can AI Summarise Annual Reports for Investors?")
+st.markdown("### FinTech Classroom Demonstration App")
 
 st.markdown("""
-This application explains **how incorrect AI / ML predictions can directly lead to financial losses**  
-in **banking (credit risk)** and **financial markets (trading decisions)**.
+This application explains **how AI summarises annual reports**  
+and demonstrates **real-world tools used by investors**.
 """)
 
-st.divider()
+st.markdown("---")
 
-# ======================================================
+# ---------------- Student Details ----------------
+st.markdown("""
+**Student Name:** Ayman Tebhala  
+**Course:** PGPISM 2025–26  
+**Roll No.:** PGPISM02004  
+""")
+
+st.markdown("---")
+
+# ==================================================
 # 1. TOPIC EXPLANATION
-# ======================================================
-st.header("1️⃣ Topic Explanation – What is the Concept?")
+# ==================================================
+st.header("1️⃣ Topic Explanation – What is the concept?")
 
 st.markdown("""
-**Artificial Intelligence (AI)** and **Machine Learning (ML)** are widely used in finance to  
-**predict future outcomes** and **support money-related decisions**.
+AI summarisation refers to the use of artificial intelligence to read
+long documents such as annual reports and generate short, meaningful summaries.
 
-Common predictions include:
-- Will a borrower repay a loan?
-- Will a stock price go up or down?
-- Is a transaction fraudulent?
-
-These predictions **directly affect financial decisions** involving large sums of money.
-
-🔴 **If the prediction is wrong, the financial decision based on it can cause losses.**
+This helps investors understand company performance without reading
+hundreds of pages.
 """)
 
-st.info("Key Idea: Wrong Prediction ➜ Wrong Decision ➜ Financial Loss")
-
-# ======================================================
-# 2. BASIC WORKING IDEA (NON-TECHNICAL)
-# ======================================================
-st.header("2️⃣ Basic Working Idea – How Does the System Work?")
+# ==================================================
+# 2. BASIC WORKING IDEA
+# ==================================================
+st.header("2️⃣ Basic Working Idea – How does it work?")
 
 st.markdown("""
-In simple terms, an AI system works like this:
+• The annual report is uploaded to an AI system  
+• The AI reads and understands the text  
+• Important financial information is identified  
+• A concise summary is generated for the investor  
 
-1. It studies **past data**
-2. It identifies **patterns**
-3. It applies these patterns to **new cases**
-4. It gives a **prediction**
-5. Humans or automated systems **act on that prediction**
-
-⚠️ AI does **not understand reality** — it only understands **data patterns**.
-If the data or assumptions are wrong, predictions can be incorrect.
+This process reduces complexity and saves time.
 """)
 
-st.success("AI supports decisions, but it does not guarantee correctness.")
-
-# ======================================================
+# ==================================================
 # 3. FINANCIAL APPLICATION
-# ======================================================
-st.header("3️⃣ Financial Applications of AI in Finance")
+# ==================================================
+st.header("3️⃣ Financial Application – Where is this used?")
 
-use_case = st.selectbox(
-    "Select a financial area where AI is used:",
-    ["Credit Risk (Banking)", "Trading & Investment"]
-)
+st.markdown("""
+**Used by:**
+• Retail investors  
+• Mutual fund analysts  
+• Portfolio managers  
+• Wealth management platforms  
 
-if use_case == "Credit Risk (Banking)":
-    st.markdown("""
-    **Used by:** Banks, NBFCs, FinTech lenders  
-    **Decision supported:** Loan approval or rejection  
+**Decisions supported:**
+• Investment selection  
+• Risk assessment  
+• Company performance evaluation
+""")
 
-    AI predicts whether a borrower will **repay or default**.
-    """)
-else:
-    st.markdown("""
-    **Used by:** Traders, hedge funds, algorithmic trading desks  
-    **Decision supported:** Buy / Sell / Hold decisions  
+# ==================================================
+# 4. REAL-LIFE EXAMPLE
+# ==================================================
+st.header("4️⃣ Real-Life Example")
 
-    AI predicts **future price movement** of assets.
-    """)
+st.markdown("""
+A retail investor wants to analyse multiple companies before investing.
+Instead of reading full annual reports, the investor uploads the PDF
+to an AI summariser and reviews the key insights in minutes.
+""")
 
-# ======================================================
-# 4. REAL-LIFE INTERACTIVE DEMOS
-# ======================================================
-st.header("4️⃣ Real-Life Interactive Demonstrations")
-
-tab1, tab2 = st.tabs(["🏦 Credit Risk Demo", "📈 Trading Prediction Demo"])
-
-# -----------------------------
-# CREDIT RISK DEMO
-# -----------------------------
-with tab1:
-    st.subheader("🏦 Credit Risk: Wrong Loan Approval")
-
-    loan_amount = st.slider("Loan Amount (₹)", 100000, 1000000, 500000, step=50000)
-    ai_probability = st.slider("AI Predicted Probability of Repayment (%)", 0, 100, 70)
-
-    threshold = 60
-
-    if ai_probability >= threshold:
-        st.success("✅ Loan Approved by AI")
-        outcome = st.radio(
-            "Actual Borrower Outcome:",
-            ["Repaid Loan", "Defaulted on Loan"]
-        )
-
-        if outcome == "Defaulted on Loan":
-            st.error(f"❌ Financial Loss to Bank: ₹{loan_amount:,}")
-        else:
-            st.success("✔️ No Loss – AI prediction was correct")
-    else:
-        st.warning("❌ Loan Rejected by AI – No Exposure")
-
-# -----------------------------
-# TRADING DEMO
-# -----------------------------
-with tab2:
-    st.subheader("📈 Trading: Wrong Buy/Sell Signal")
-
-    investment = st.slider("Investment Amount (₹)", 10000, 500000, 100000, step=10000)
-    ai_signal = st.selectbox("AI Trading Signal", ["Buy", "Sell"])
-    actual_movement = st.selectbox("Actual Market Movement", ["Price Went Up", "Price Went Down"])
-
-    loss_percentage = 0.10
-
-    if ai_signal == "Buy" and actual_movement == "Price Went Down":
-        loss = int(investment * loss_percentage)
-        st.error(f"❌ Wrong Buy Signal → Loss of ₹{loss:,}")
-    elif ai_signal == "Sell" and actual_movement == "Price Went Up":
-        loss = int(investment * loss_percentage)
-        st.error(f"❌ Wrong Sell Signal → Missed Gain of ₹{loss:,}")
-    else:
-        st.success("✔️ AI Prediction Correct – No Loss")
-
-# ======================================================
+# ==================================================
 # 5. BENEFITS AND RISKS
-# ======================================================
-st.header("5️⃣ Benefits and Risks of Using AI in Finance")
+# ==================================================
+st.header("5️⃣ Benefits and Risks")
 
 col1, col2 = st.columns(2)
 
 with col1:
-    st.subheader("✅ Benefits")
+    st.markdown("### ✅ Benefits")
     st.markdown("""
-    - Faster decision-making  
-    - Handles large volumes of data  
-    - Reduces human bias  
-    - Scalable and cost-efficient  
+    • Saves time  
+    • Improves accessibility  
+    • Reduces information overload  
+    • Helps retail investors  
     """)
 
 with col2:
-    st.subheader("⚠️ Risks")
+    st.markdown("### ⚠️ Risks")
     st.markdown("""
-    - Wrong predictions cause financial losses  
-    - Over-reliance on automation  
-    - Poor data leads to poor decisions  
-    - Models fail in unusual situations  
-    - Lack of transparency (black-box models)  
+    • Over-reliance on AI  
+    • Possible loss of context  
+    • Data privacy concerns  
     """)
 
-st.divider()
+st.markdown("---")
 
-# ======================================================
-# FINAL TAKEAWAY
-# ======================================================
-st.success("""
-**Final Takeaway:**  
-AI is a powerful decision-support tool in finance,  
-but incorrect predictions can directly lead to **monetary losses**.
+# ==================================================
+# LIVE DEMO GUIDE
+# ==================================================
+st.header("📄 Live AI PDF Summarisation – Practical Demo")
 
-➡️ Human oversight and risk controls are essential.
+st.markdown("""
+For live demonstration, please use any of the following **AI PDF summarisation tools**
+commonly used in real-world finance and research.
 """)
 
-# ======================================================
-# FOOTER
-# ======================================================
+st.markdown("### 🔗 Recommended Free Tools")
+
 st.markdown("""
-<hr>
-<div style="text-align:center; font-size:14px;">
-<b>Student Name:</b> Sajid Bagwan<br>
-<b>Course:</b> PGPISM 2025–26<br>
-<b>Roll No.:</b> PGPISM02038<br><br>
-Made with ❤️ in India
-</div>
-""", unsafe_allow_html=True)
+🔹 [Smallpdf AI PDF Summarizer](https://smallpdf.com/pdf-summarizer)  
+🔹 [ChatPDF](https://www.chatpdf.com)  
+🔹 [SciSpace PDF Reader](https://scispace.com/chat-pdf)  
+🔹 [PDF.ai](https://pdf.ai)  
+""")
+
+st.info("""
+📌 **Demo Steps:**
+1. Open any tool above  
+2. Upload an annual report PDF  
+3. View AI-generated summary  
+4. Relate insights to investor decision-making
+""")
+
+# ---------------- Footer ----------------
+st.markdown("---")
+st.markdown(
+    "<center><b>Made with ❤️ in India</b></center>",
+    unsafe_allow_html=True
+)
